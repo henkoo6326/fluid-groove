@@ -1,109 +1,83 @@
 <!DOCTYPE html>
 <html lang="ko">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>fluid groove</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <header>
-            <ul class="logo">
-                <li><a href="index.html"></a></li>
-            </ul>
-            <nav>
-                <ul>
-                    <li><a href="drum.html">DRUM</a></li>
-                    <li><a href="guitar.html">E. GUITAR</a></li>
-                    <li><a href="bass.html">BASS</a></li>
-                    <li><a href="keyboard.html">KEYBOARD</a></li>
-                    <li><a href="final.html">FINAL MIX</a></li>
-                </ul>
-            </nav>
-        </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLUID GROOVE</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="k/k.css">
+<link rel="stylesheet" href="k/fav.css">
+<link rel="stylesheet" href="k/goo.css">
+<link rel="stylesheet" href="k/kb.css">
+<script>{ const d = document.documentElement.dataset; d.fav = ''; d.hj = ''; d.kb = 'g2'; d.goo = 'all'; }</script>
+</head>
+<body>
 
-        <section id="disk" class="disk">
-            <video autoplay muted loop class="bg-video">
-                <source src="assets/disk-ffinal.mp4" type="video/mp4" />
-            </video>
-        </section>
+<header class="bar" id="bar">
+  <a class="home" href="#" aria-label="FLUID GROOVE home"><span class="logo-mark"></span></a>
+  <nav class="seg" id="seg" aria-label="Sessions">
+    <span class="seg-thumb" aria-hidden="true"></span>
+    <a href="#drum" data-go="drum">DRUM</a>
+    <a href="#guitar" data-go="guitar">E.&nbsp;GUITAR</a>
+    <a href="#bass" data-go="bass">BASS</a>
+    <a href="#keyboard" data-go="keyboard">KEYBOARD</a>
+  </nav>
+  <button class="live" id="live" type="button" hidden aria-label="FINAL MIX Play">
+    <span class="live-b" aria-hidden="true"></span>
+    <span class="live-r" aria-hidden="true"><svg viewBox="0 0 96 16" preserveAspectRatio="none"></svg><i></i></span>
+    <span class="live-t">00:00</span>
+  </button>
+</header>
 
-        <div class="scroll-content-wrapper">
-            <div class="gap"></div>
-            <section class="album-section container">
-                <div class="grid-container">
-                    <div class="al-left col-span-4">
-                        <div class="al-text-wrap">
-                            <p class="key-w">FLUID GROOVE</p>
-                            <p class="copy-l">
-                                More than a card : <br />Click to activate
-                            </p>
-                            <p class="copy-m">
-                                나의 밴드 경험이 만들어낸
-                                <span class="bold"
-                                    >네 가지 핵심 사운드 모듈</span
-                                >을 소개합니다. 기록을 확인하고,
-                                <span class="bold">하나의 트랙으로 합쳐진</span>
-                                음악을 감상하세요. 가장 개인적이면서도 기술적인
-                                사운드 여정입니다.
-                            </p>
-                        </div>
+<main class="bento" id="bento">
+  <section class="w w-intro" style="--i:0" aria-labelledby="in-h">
+    <p class="lbl" id="in-key"></p>
+    <h1 class="in-h" id="in-h"></h1>
+    <p class="in-b ko" id="in-b"></p>
+  </section>
 
-                        <div class="al-button-wrap">
-                            <h1 id="drum-btn" data-image="assets/drum.jpg">
-                                DRUM
-                            </h1>
-                            <h1
-                                id="eguitar-btn"
-                                data-image="assets/e.guitar.jpg"
-                            >
-                                E. GUITAR
-                            </h1>
-                            <h1 id="bass-btn" data-image="assets/bass.jpg">
-                                BASS
-                            </h1>
-                            <h1
-                                id="keyboard-btn"
-                                data-image="assets/keyboard.jpg"
-                            >
-                                KEYBOARD
-                            </h1>
-                        </div>
-                    </div>
-
-                    <!-- <div class="fluid-img col-offset-3 col-span-2"></div> -->
-
-                    <div
-                        id="poster-image"
-                        class="poster-img col-offset-6 col-span-6"
-                    ></div>
-                </div>
-            </section>
-
-            <div class="gap"></div>
+  <section class="w w-mix" id="mix" style="--i:1" data-w="final" aria-labelledby="mx-h">
+    <div class="mx-head">
+      <h2 class="mx-h" id="mx-h">FINAL&nbsp;MIX : Click to activate</h2>
+      <p class="mx-c ko">네 가지 핵심 사운드 모듈과 보컬이 하나의 트랙으로 합쳐진 음악을 감상하세요.</p>
+    </div>
+    <div class="dial" id="dial">
+      <div class="dial-box">
+        <div class="dial-read">
+          <span class="roll" id="roll" aria-hidden="true"></span>
+          <span class="sr" id="time-sr">00:00</span>
+          <span class="dial-tot"><span class="sr">TIME </span><span id="tot">04:04</span></span>
         </div>
+      </div>
+    </div>
+    <div class="mx-ctl">
+      <button class="play" id="play" type="button" aria-label="Play">
+        <svg class="play-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/></svg>
+        <span class="play-i" aria-hidden="true"></span>
+      </button>
+      <div class="stems" id="stems"></div>
+    </div>
+  </section>
 
-        <footer class="container">
-            <div class="grid-container">
-                <span class="col-span-4 footer-wrap">
-                    <div class="logo"></div>
-                    <p class="foo-t">
-                        © 2025. HAEEUN KO. All Rights Reserved.
-                    </p>
-                </span>
+  <section class="w w-disk" style="--i:2" aria-label="FLUID GROOVE">
+    <video id="disk" src="shared/media/disk.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  </section>
 
-                <span class="col-offset-7 col-span-2 footer-wrap_col foo-t">
-                    <span class="gray">웹퍼블리싱 기초 기말고사</span
-                    ><br />FLUID GROOVE
-                </span>
+</main>
+<footer class="foot" id="cred"></footer>
 
-                <span class="col-offset-9 col-span-3 footer-wrap_col foo-t">
-                    <span class="gray">2025학년도 2학기</span
-                    ><br />디지털미디어디자인과 | 22561005 | 고해은
-                </span>
-            </div>
-        </footer>
+<section class="sheet" id="sheet" role="dialog" aria-modal="false" hidden tabindex="-1">
+  <button class="sheet-x" id="sheet-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
+  <div class="sheet-body" id="sheet-body"></div>
+</section>
 
-        <script src="script.js"></script>
-    </body>
+<script src="shared/data.js"></script>
+<script src="shared/engine.js"></script>
+<script src="shared/kit.js"></script>
+<script src="k/fav.js"></script>
+<script src="k/goo.js"></script>
+<script src="k/kb.js"></script>
+<script src="k/k.js"></script>
+</body>
 </html>

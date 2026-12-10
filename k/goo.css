@@ -1,0 +1,78 @@
+/* 쫀득한 시안: html[data-goo="1"|"2"|"3"|"4"|"all"] 안에서만.
+   goo.js가 움직임 줄이기가 꺼져 있을 때만 html에 gq1~gq4를 붙이므로, 아래 덮어쓰기는 그때만 작동 */
+
+.gq-l { display: none; }
+html[data-goo] .gq-l {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+}
+html[data-goo]:not(.gq2) .gq-dots { display: none; }
+
+/* ---------------------------------------------------------------- 1 내비: 액체 알약 */
+.gq-ink { display: none; }
+html[data-goo].gq1 .gq-nav { display: block; z-index: 0; }
+html[data-goo].gq1 .seg { background: transparent; }
+html[data-goo].gq1 .seg-thumb { display: none; }
+html[data-goo].gq1 .gq-nb-a { opacity: 0; }
+html[data-goo].gq1 .gq-nb-b { opacity: .08; }
+html[data-goo].gq1 .gq-nb-r { display: none; }
+/* 글자는 늘 밝은 회색, 초록이 닿은 자리만 위에 얹은 검정 사본이 보임 */
+html[data-goo].gq1 .seg a[aria-current] { color: rgba(245, 245, 245, .62); }
+html[data-goo].gq1 .gq-ink { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; color: var(--ink); clip-path: inset(50%); }
+html[data-goo].gq1 .gq-ink span { position: absolute; display: flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap; }
+/* 재생 알약: 바탕은 내비와 한 덩어리로 SVG가 그림, 거의 다 부풀면(gq-full) 안의 것들이 보임 */
+html[data-goo].gq1 .live { animation: none; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-goo].gq1 .live::before { display: none; }
+html[data-goo].gq1 .live > * { transition: opacity .2s; }
+html[data-goo].gq1 .live:not(.gq-full) > * { opacity: 0; transition: none; }
+@media (min-width: 768px) {
+  /* 멈췄을 때 떨어져 보이는 사이 (재생 중엔 이음매가 이 사이를 이음) */
+  html[data-goo].gq1 .live { position: relative; z-index: 1; margin-left: 22px; }
+}
+@media (max-width: 767px) {
+  html[data-goo].gq1 .seg { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-goo].gq1 .seg::before { display: none; }
+  html[data-goo].gq1 .gq-nb-a { opacity: 1; }
+  /* 휴대폰: 내비·재생 알약은 타일(#2d2d2d)보다 한 톤 어두운 #1d1d1d 판 → 방울이 타일 위를 지나도 구멍처럼 안 보임 */
+  html[data-goo].gq1 .gq-nb-b { opacity: .1; }
+  html[data-goo].gq1 .gq-nb-r { display: inline; }
+  html[data-goo].gq1 .live { bottom: calc(12px + 56px + 18px + env(safe-area-inset-bottom)); }
+  html[data-goo].gq1 body.has-live .foot { padding-bottom: calc(164px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------------------------------------------------------------- 2 FINAL MIX: 붙는 트랙 알약 · 꽃잎 재생 단추 · 붙는 다이얼 점 */
+html[data-goo].gq2 .mx-ctl { position: relative; }
+html[data-goo].gq2 .gq-mix { display: block; z-index: 0; }
+html[data-goo].gq2 .play { z-index: 1; }
+html[data-goo].gq2 .play,
+html[data-goo].gq2 .play.on { background: transparent; }
+html[data-goo].gq2 .stems { position: relative; z-index: 1; row-gap: 14px; }
+html[data-goo].gq2 .stem,
+html[data-goo].gq2 .stem[aria-pressed="false"] { background: transparent; }
+html[data-goo].gq2 .dial-svg .dot:not(.off) { opacity: 0; }
+
+/* ---------------------------------------------------------------- 3 연주: 부푸는 원 · 줄 위 방울 · 떨어지는 방울 */
+html[data-goo].gq3 .gq-pad { display: block; z-index: 0; }
+html[data-goo].gq3 .pad::after,
+html[data-goo].gq3 .ring { display: none; }
+html[data-goo].gq3 .strs { position: relative; }
+html[data-goo].gq3 .gq-strs { display: block; z-index: 1; }
+html[data-goo].gq3 .str.hit path { stroke: var(--paper); }
+html[data-goo].gq3 .gq-keys { display: block; z-index: 3; }
+
+/* ---------------------------------------------------------------- 4 MY FAV: 흘러가는 분홍 방울 */
+html[data-goo].gq4 .pills,
+html[data-goo].gq4 .tiles { position: relative; }
+html[data-goo].gq4 .gq-fav { display: block; z-index: 0; }
+html[data-goo].gq4 .fav,
+html[data-goo].gq4 .tile { z-index: 1; transition: transform .3s var(--ease); }
+html[data-goo].gq4 .fav, html[data-goo].gq4 .fav:hover, html[data-goo].gq4 .fav.on, html[data-goo].gq4 .fav.wait,
+html[data-goo].gq4 .tile, html[data-goo].gq4 .tile:hover, html[data-goo].gq4 .tile.on, html[data-goo].gq4 .tile.wait { background: transparent; }
+html[data-goo].gq4 .fav-p { display: none; }
+/* 어두운 칸 위로 분홍 액체가 차오름: 글자는 분홍에 잠긴 만큼만 검정 (--gq-f까지) */
+html[data-goo].gq4 .fav.on,
+html[data-goo].gq4 .tile.on { color: var(--paper); }
+html[data-goo].gq4 .tile.on .ic { background: var(--glass3); color: var(--paper); }
+html[data-goo].gq4 .tile.on .ic.gq-ic { background: var(--ink); color: var(--pink); }
+html[data-goo].gq4 .gq-fill .fav-t { background: linear-gradient(90deg, var(--ink) var(--gq-f, -1px), var(--paper) var(--gq-f, -1px)); -webkit-background-clip: text; background-clip: text; color: transparent; }

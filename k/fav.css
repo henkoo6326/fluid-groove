@@ -1,0 +1,340 @@
+/* MY FAV 버튼 시안: html[data-fav="b"] 같은 범위 안에만 (a = 빈 값은 건드리지 않음)
+   b 분할 캡슐 · c 파형 클립 · d 타이머 원 · e 재생 목록 · f 펼쳐지는 알약
+   분홍 = 울리는 중, 진행은 --p (0..1, fav.js가 울리는 동안만 씀) */
+
+html[data-fav="b"], html[data-fav="c"], html[data-fav="d"], html[data-fav="e"], html[data-fav="f"] { --spring: cubic-bezier(.3, 1.42, .52, 1); }
+html[data-fav="b"] .fv .fav-p, html[data-fav="c"] .fv .fav-p,
+html[data-fav="d"] .fv .fav-p, html[data-fav="e"] .fv .fav-p { display: none; }
+
+/* 집중 보기 옆 칸: 카드 바로 아래에 MY FAV (카드와 버튼 사이가 벌어지지 않게) */
+html[data-fav="b"] .fx-side, html[data-fav="c"] .fx-side, html[data-fav="d"] .fx-side,
+html[data-fav="e"] .fx-side, html[data-fav="f"] .fx-side { container-type: inline-size; }
+@media (min-width: 768px) {
+  html[data-fav="b"] .fx-art, html[data-fav="c"] .fx-art, html[data-fav="d"] .fx-art,
+  html[data-fav="e"] .fx-art, html[data-fav="f"] .fx-art { flex: 0 1 calc(100cqw * 1166 / 995); }
+}
+
+/* ======================================================================
+   b  분할 캡슐 (p11 분할 버튼 + p43 칸 사이 가는 선)
+   ====================================================================== */
+html[data-fav="b"] .fb {
+  position: relative; display: flex; gap: 0;
+  border-radius: 999px;
+  background: var(--glass2);
+}
+html[data-fav="b"] .fb > button {
+  position: relative; z-index: 1; overflow: visible;
+  flex: 1 1 0; min-width: 0;
+  background: transparent; border-radius: 999px;
+  color: rgba(245, 245, 245, .7);
+  transition: color .3s var(--ease), transform .3s var(--ease);
+}
+html[data-fav="b"] .fb > .fav { height: 34px; padding: 0 6px; }
+html[data-fav="b"] .fb > button:hover { background: transparent; color: var(--paper); }
+html[data-fav="b"] .fb > button.wait { background: transparent; color: var(--paper); }
+html[data-fav="b"] .fb > button.on { background: transparent; color: var(--ink); transition: color .2s; }
+html[data-fav="b"] .fb > button:active { transform: scale(.95); }
+html[data-fav="b"] .fb > button + button::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 1px; height: 36%; translate: -50% -50%;
+  background: rgba(245, 245, 245, .18);
+  transition: opacity .25s;
+}
+html[data-fav="b"] .fb > button.on::before, html[data-fav="b"] .fb > button.on + button::before,
+html[data-fav="b"] .fb > button.wait::before, html[data-fav="b"] .fb > button.wait + button::before { opacity: 0; }
+html[data-fav="b"] .fb > button:focus-visible { outline-offset: -1px; }
+html[data-fav="b"] .fb > button.on:focus-visible { outline-color: var(--paper); }
+
+html[data-fav="b"] .fb-thumb {
+  position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: 0;
+  border-radius: 999px; overflow: hidden;
+  background: var(--pink);
+  opacity: 0; scale: .6;
+  transition: transform .56s var(--ease), width .56s var(--ease), opacity .2s, scale .4s var(--ease), background .2s;
+}
+html[data-fav="b"] .fb-thumb.snap { transition: opacity .2s, scale .4s var(--ease), background .2s; }
+html[data-fav="b"] .fb-thumb[data-st="on"], html[data-fav="b"] .fb-thumb[data-st="wait"] { opacity: 1; scale: 1; }
+html[data-fav="b"] .fb-thumb[data-st="wait"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pink); }
+html[data-fav="b"] .fb-thumb i {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--ink);
+  transform-origin: left; transform: scaleX(var(--p, 0));
+}
+html[data-fav="b"] .fb-thumb[data-st="wait"] i { transform: scaleX(0); }
+
+/* 집중 보기: 큰 캡슐 하나, 칸마다 재생 표시 */
+html[data-fav="b"] .tiles.fb .fb-thumb { top: 4px; bottom: 4px; }
+html[data-fav="b"] .fb > .tile {
+  height: 64px; padding: 0 8px;
+  flex-direction: row; justify-content: center; align-items: center; gap: 8px;
+  border-radius: 999px;
+}
+html[data-fav="b"] .fb > .tile .fav-t { font-size: 17px; }
+html[data-fav="b"] .fb > .tile .ic { width: 20px; height: 20px; background: rgba(245, 245, 245, .12); transition: background .2s; }
+html[data-fav="b"] .fb > .tile .ic::before { left: 7.5px; top: 5.5px; border-width: 4.5px 0 4.5px 7px; }
+html[data-fav="b"] .fb > .tile.on .ic { background: var(--ink); color: var(--pink); }
+html[data-fav="b"] .fb > .tile.on .ic::before { left: 6px; top: 6px; width: 8px; height: 8px; border: 0; }
+
+/* ======================================================================
+   c  파형 클립 (p27 막대 타일 + p35 파형 띠 위 재생선)
+   ====================================================================== */
+html[data-fav="c"] .fc-w { position: relative; display: block; pointer-events: none; }
+html[data-fav="c"] .fc-w svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+html[data-fav="c"] .fc-w path { fill: none; stroke-width: 1.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+html[data-fav="c"] .fc-b path { stroke: rgba(245, 245, 245, .3); transition: stroke .3s; }
+html[data-fav="c"] .fv:hover .fc-b path { stroke: rgba(245, 245, 245, .48); }
+html[data-fav="c"] .fc-h { opacity: 0; clip-path: inset(-20% calc((1 - var(--p, 0)) * 100%) -20% 0); }
+html[data-fav="c"] .fc-h path { stroke: var(--pink); }
+html[data-fav="c"] .fv.on .fc-h { opacity: 1; }
+html[data-fav="c"] .fc-ph {
+  position: absolute; top: -3px; bottom: -3px; left: calc(var(--p, 0) * 100%);
+  width: 2px; margin-left: -1px; border-radius: 1px;
+  background: var(--paper); opacity: 0;
+}
+html[data-fav="c"] .fv.on .fc-ph { opacity: 1; }
+html[data-fav="c"] .fv.wait, html[data-fav="c"] .fv.on { box-shadow: inset 0 0 0 1.5px var(--pink); color: var(--paper); }
+html[data-fav="c"] .fv.on .fc-b path { stroke: rgba(245, 245, 245, .4); }
+
+/* 위젯: 작업 화면의 클립처럼 이름 위, 파형 아래 */
+html[data-fav="c"] .fav {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+  padding: 6px 8px 5px; border-radius: 9px;
+  background: var(--glass); text-align: left;
+}
+html[data-fav="c"] .fav:hover { background: var(--glass2); }
+html[data-fav="c"] .fav .fav-t { font-size: 12px; font-weight: 600; line-height: 1; overflow: hidden; text-overflow: clip; }
+html[data-fav="c"] .fav .fc-w { height: 11px; flex: none; }
+
+/* 집중 보기: 이름·재생 표시 위, 파형 크게 아래 */
+html[data-fav="c"] .tile { height: 100px; padding: 13px 14px 12px 16px; justify-content: space-between; gap: 8px; background: var(--glass); }
+html[data-fav="c"] .tile:hover { background: var(--glass2); }
+html[data-fav="c"] .fc-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+html[data-fav="c"] .tile .fc-w { width: 100%; height: 38px; flex: none; }
+html[data-fav="c"] .tile .fc-w path { stroke-width: 2.2px; }
+html[data-fav="c"] .tile.on .ic { background: var(--pink); color: var(--ink); }
+
+/* ======================================================================
+   d  타이머 원 (p69 눈금 문자판 + p27 시계 바늘)
+   ====================================================================== */
+/* 위젯: 진행 고리 + 이름, 네 칸 */
+html[data-fav="d"] .pills.fvg { gap: 4px; }
+html[data-fav="d"] .fav {
+  display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+  padding: 0 4px 0 3px; background: transparent;
+}
+html[data-fav="d"] .fav:hover { background: var(--glass); }
+html[data-fav="d"] .fav.on, html[data-fav="d"] .fav.wait { background: transparent; color: var(--pink); }
+html[data-fav="d"] .fd-ring { position: relative; flex: none; width: 28px; height: 28px; }
+html[data-fav="d"] .fd-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
+html[data-fav="d"] .fd-tr { fill: none; stroke: rgba(245, 245, 245, .2); stroke-width: 1.6; }
+html[data-fav="d"] .fd-ar {
+  fill: none; stroke: var(--pink); stroke-width: 2.6; stroke-linecap: round;
+  stroke-dasharray: 100 200; stroke-dashoffset: calc((1 - var(--p, 0)) * 100px);
+  opacity: 0;
+}
+html[data-fav="d"] .fav.on .fd-ar { opacity: 1; }
+html[data-fav="d"] .fd-c { position: absolute; inset: 5px; border-radius: 50%; background: var(--glass2); transition: background .2s; }
+html[data-fav="d"] .fd-c::before {
+  content: ""; position: absolute; left: 7px; top: 5px;
+  border-style: solid; border-width: 4px 0 4px 6.5px;
+  border-color: transparent transparent transparent var(--paper);
+}
+html[data-fav="d"] .fav:hover .fd-c { background: var(--glass3); }
+html[data-fav="d"] .fav.wait .fd-c { box-shadow: inset 0 0 0 1.5px var(--pink); }
+html[data-fav="d"] .fav.on .fd-c { background: var(--pink); }
+html[data-fav="d"] .fav.on .fd-c::before { left: 6px; top: 6px; width: 6px; height: 6px; border: 0; border-radius: 1px; background: var(--ink); }
+
+/* 집중 보기: 문자판 네 개, 이름은 아래 */
+html[data-fav="d"] .tiles.fvg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+html[data-fav="d"] .tile {
+  height: auto; padding: 0 0 2px; border-radius: 22px;
+  align-items: center; justify-content: flex-start; gap: 10px;
+  background: transparent;
+}
+html[data-fav="d"] .tile:hover, html[data-fav="d"] .tile.on, html[data-fav="d"] .tile.wait { background: transparent; color: var(--paper); }
+html[data-fav="d"] .tile:focus-visible { outline-offset: 4px; }
+html[data-fav="d"] .tile .fav-t { font-size: 15px; font-weight: 600; line-height: 1.3; transition: color .2s; }
+html[data-fav="d"] .tile.on .fav-t { color: var(--pink); }
+html[data-fav="d"] .fd-dial { position: relative; display: block; width: 100%; max-width: 128px; aspect-ratio: 1; }
+html[data-fav="d"] .fd-disc { position: absolute; inset: 0; border-radius: 50%; background: var(--glass); transition: background .25s; }
+html[data-fav="d"] .tile:hover .fd-disc { background: var(--glass2); }
+html[data-fav="d"] .tile.wait .fd-disc { box-shadow: inset 0 0 0 1.5px var(--pink); }
+html[data-fav="d"] .tile.on .fd-disc { box-shadow: inset 0 0 0 1.5px var(--pink); }
+html[data-fav="d"] .fd-tb, html[data-fav="d"] .fd-th { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+html[data-fav="d"] .fd-tb line { stroke: rgba(245, 245, 245, .26); stroke-width: 1.3; stroke-linecap: round; }
+html[data-fav="d"] .fd-tb line.mj { stroke: rgba(245, 245, 245, .62); stroke-width: 1.8; }
+html[data-fav="d"] .fd-th { opacity: 0; -webkit-mask: conic-gradient(#000 0 calc(var(--p, 0) * 360deg), transparent 0); mask: conic-gradient(#000 0 calc(var(--p, 0) * 360deg), transparent 0); }
+html[data-fav="d"] .fd-th line { stroke: var(--pink); stroke-width: 2; stroke-linecap: round; }
+html[data-fav="d"] .tile.on .fd-th { opacity: 1; }
+html[data-fav="d"] .fd-hand {
+  position: absolute; left: 50%; top: 16%; bottom: 50%;
+  width: 2px; margin-left: -1px; border-radius: 1px;
+  background: rgba(245, 245, 245, .72);
+  transform-origin: 50% 100%; rotate: calc(var(--p, 0) * 360deg);
+}
+html[data-fav="d"] .tile:not(.on) .fd-hand { transition: rotate .6s var(--ease), background .2s; }
+html[data-fav="d"] .tile.on .fd-hand { background: var(--pink); }
+html[data-fav="d"] .fd-pin { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--paper); transition: background .2s; }
+html[data-fav="d"] .tile.on .fd-pin { background: var(--pink); }
+
+/* ======================================================================
+   e  재생 목록 (p52 진행 막대와 손잡이 + p35 목록·시각 읽기)
+   ====================================================================== */
+html[data-fav="e"] .fe-tm { font-variant-numeric: tabular-nums; color: var(--gray); transition: color .2s; }
+html[data-fav="e"] .fe-ln { position: absolute; height: 2px; border-radius: 1px; background: rgba(245, 245, 245, .14); pointer-events: none; }
+html[data-fav="e"] .fe-ln i {
+  position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%);
+  border-radius: inherit; background: var(--pink);
+}
+html[data-fav="e"] .fv:not(.on) .fe-ln i { width: 0; }
+html[data-fav="e"] .fv.on .fav-t { color: var(--pink); }
+html[data-fav="e"] .fv.on .fe-tm { color: var(--paper); }
+
+/* 위젯: 목록을 가로로 접은 네 칸 (이름·길이·진행선) */
+html[data-fav="e"] .pills.fvg { gap: 2px; }
+html[data-fav="e"] .fav {
+  height: 34px; padding: 0 10px 5px; border-radius: 9px;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px;
+  background: transparent; text-align: left;
+}
+html[data-fav="e"] .fav .fav-t { font-size: 13px; font-weight: 600; line-height: 1.1; }
+html[data-fav="e"] .fav .fe-tm { font-size: 11px; font-weight: 500; line-height: 1.1; min-height: 1.1em; }
+html[data-fav="e"] .fav .fe-ln { left: 10px; right: 10px; bottom: 0; }
+html[data-fav="e"] .fav:hover { background: var(--glass); }
+html[data-fav="e"] .fav.wait { background: var(--glass); color: var(--pink); }
+html[data-fav="e"] .fav.on { background: transparent; color: var(--paper); }
+
+/* 집중 보기: 세로 목록 행 (번호 · 이름 · 길이 · 재생) */
+html[data-fav="e"] .tiles.fvg { display: flex; flex-direction: column; gap: 0; }
+html[data-fav="e"] .tile {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 50px; align-items: center;
+  height: 58px; padding: 0 0 0 8px; border-radius: 12px;
+  background: transparent;
+}
+html[data-fav="e"] .tile > * { grid-row: 1; }
+html[data-fav="e"] .tile .fe-n { grid-column: 1; }
+html[data-fav="e"] .tile .fav-t { grid-column: 2; }
+html[data-fav="e"] .tile .fe-tm { grid-column: 3; }
+html[data-fav="e"] .tile .ic { grid-column: 4; }
+html[data-fav="e"] .tile:hover { background: var(--glass); }
+html[data-fav="e"] .tile:active { transform: none; }
+html[data-fav="e"] .tile.wait { background: var(--glass); color: var(--pink); }
+html[data-fav="e"] .tile.on { background: transparent; color: var(--paper); }
+html[data-fav="e"] .tile .fav-t { font-size: 17px; font-weight: 600; line-height: 1.3; }
+html[data-fav="e"] .tile .fe-tm { font-size: 13px; font-weight: 500; }
+html[data-fav="e"] .fe-n { position: relative; font-size: 13px; font-weight: 500; line-height: 1; color: var(--gray); font-variant-numeric: tabular-nums; }
+html[data-fav="e"] .fe-eq { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: flex; align-items: flex-end; gap: 2px; height: 12px; opacity: 0; }
+html[data-fav="e"] .fe-eq i { width: 3px; height: 12px; border-radius: 1px; background: var(--pink); transform-origin: bottom; transform: scaleY(.4); }
+html[data-fav="e"] .tile.on .fe-eq i { animation: feq .9s var(--ease) infinite alternate; }
+html[data-fav="e"] .tile.on .fe-eq i:nth-child(2) { animation-delay: -.3s; animation-duration: .7s; }
+html[data-fav="e"] .tile.on .fe-eq i:nth-child(3) { animation-delay: -.6s; animation-duration: 1.1s; }
+@keyframes feq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+html[data-fav="e"] .tile.on .fe-n { color: transparent; }
+html[data-fav="e"] .tile.on .fe-eq { opacity: 1; }
+html[data-fav="e"] .tile .ic { justify-self: end; margin-right: 8px; width: 34px; height: 34px; background: var(--glass2); transition: background .2s; }
+html[data-fav="e"] .tile .ic::before { left: 13px; top: 11px; border-width: 6px 0 6px 9px; }
+html[data-fav="e"] .tile:hover .ic { background: var(--glass3); }
+html[data-fav="e"] .tile.on .ic { background: var(--pink); color: var(--ink); }
+html[data-fav="e"] .tile.on .ic::before { left: 12px; top: 12px; width: 10px; height: 10px; border: 0; border-radius: 2px; }
+html[data-fav="e"] .tile .fe-ln { left: 8px; right: 8px; bottom: 0; height: 1px; background: rgba(245, 245, 245, .12); }
+html[data-fav="e"] .tile .fe-ln i { top: -.5px; bottom: -1.5px; }
+html[data-fav="e"] .tile.on .fe-ln i::after {
+  content: ""; position: absolute; right: -4px; top: 50%;
+  width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--pink);
+}
+
+/* ======================================================================
+   f  펼쳐지는 알약 (ElevenLabs pill flow)
+   ====================================================================== */
+html[data-fav="f"] .ff { display: flex; gap: 6px; }
+html[data-fav="f"] .ff > button {
+  --dot: 34px;
+  position: relative; overflow: hidden;
+  flex: 1 1 0; min-width: var(--dot);
+  display: flex; align-items: center; justify-content: center; gap: 0;
+  padding: 0 12px; border-radius: 999px;
+  transition: flex-grow .62s var(--spring), flex-basis .62s var(--spring), padding .4s var(--ease), background .25s, color .25s, transform .3s var(--ease);
+}
+html[data-fav="f"] .ff > button .fav-t, html[data-fav="f"] .ff > button .ff-tm {
+  white-space: nowrap; overflow: hidden;
+  transition: opacity .28s, max-width .5s var(--ease), margin .5s var(--ease);
+}
+html[data-fav="f"] .ff > button .fav-t { position: relative; max-width: 8em; }
+html[data-fav="f"] .ff-tm { position: relative; max-width: 0; opacity: 0; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; }
+html[data-fav="f"] .ff-dot {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px;
+  border-radius: 50%; background: rgba(245, 245, 245, .6);
+  opacity: 0; scale: .2; transition: opacity .2s, scale .4s var(--spring), background .2s;
+}
+html[data-fav="f"] .ff > button .fav-p { animation: none !important; transform: scaleX(var(--p, 0)); background: var(--ink); }
+
+/* 하나가 울리면: 그 알약이 줄을 차지, 나머지는 점 (이름은 aria-label에 남음) */
+html[data-fav="f"] .ff[data-open="1"] > button:not([data-x]) { flex: 0 0 var(--dot); padding: 0; }
+html[data-fav="f"] .ff[data-open="1"] > button:not([data-x]) .fav-t { max-width: 0; opacity: 0; }
+html[data-fav="f"] .ff[data-open="1"] > button:not([data-x]) .ff-dot { opacity: 1; scale: 1; }
+html[data-fav="f"] .ff[data-open="1"] > button:not([data-x]):hover .ff-dot { background: var(--paper); scale: 1.4; }
+html[data-fav="f"] .ff > button[data-x] { justify-content: space-between; padding: 0 14px 0 16px; }
+html[data-fav="f"] .ff > button[data-x] .ff-tm { max-width: 4em; opacity: 1; margin-left: 10px; }
+html[data-fav="f"] .ff > button.wait { background: var(--glass2); box-shadow: inset 0 0 0 1.5px var(--pink); }
+html[data-fav="f"] .ff > button.on { background: var(--pink); color: var(--ink); }
+html[data-fav="f"] .ff > button.on:focus-visible { outline-color: var(--paper); }
+
+/* 집중 보기: 큰 알약 */
+html[data-fav="f"] .tiles.ff { gap: 8px; }
+html[data-fav="f"] .tiles.ff > .tile {
+  --dot: 60px;
+  height: 60px; flex-direction: row; justify-content: center; align-items: center;
+  border-radius: 999px; padding: 0 14px;
+}
+html[data-fav="f"] .tiles.ff > .tile .ic { display: none; }
+html[data-fav="f"] .tiles.ff > .tile .fav-t { font-size: 17px; }
+html[data-fav="f"] .tiles.ff > .tile .ff-tm { font-size: 15px; }
+html[data-fav="f"] .tiles.ff > .tile[data-x] { justify-content: space-between; padding: 0 24px 0 26px; }
+html[data-fav="f"] .tiles.ff > .tile .ff-dot { width: 8px; height: 8px; margin: -4px; }
+
+/* ======================================================================
+   크기별
+   ====================================================================== */
+@media (min-width: 1200px) {
+  /* 좁은 위젯: 고리+이름 묶음을 내용 폭으로, 묶음 사이를 고르게 벌림 */
+  html[data-fav="d"] .pills.fvg { display: flex; justify-content: space-between; gap: 0; }
+  html[data-fav="d"] .fav { flex: 0 1 auto; padding: 0 2px 0 0; gap: 5px; }
+  html[data-fav="d"] .fav:hover { background: transparent; }
+  html[data-fav="d"] .fav .fav-t { font-size: 12.5px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  html[data-fav="b"] .fb > .tile .ic { display: none; }
+  html[data-fav="d"] .tiles.fvg { gap: 8px; }
+  html[data-fav="d"] .tile .fav-t { font-size: 14px; }
+  html[data-fav="f"] .tiles.ff { gap: 6px; }
+  html[data-fav="f"] .tiles.ff > .tile { --dot: 52px; height: 52px; }
+  html[data-fav="f"] .tiles.ff > .tile .fav-t { font-size: 15px; }
+  html[data-fav="f"] .tiles.ff > .tile .ff-tm { font-size: 13px; }
+  html[data-fav="f"] .tiles.ff > .tile[data-x] { padding: 0 16px 0 18px; }
+}
+@media (max-width: 767px) {
+  html[data-fav="b"] .fb > .fav { height: 40px; }
+  html[data-fav="b"] .fb > .tile { height: 56px; }
+  html[data-fav="b"] .fb > .tile .ic { display: none; }
+  html[data-fav="c"] .fav { padding: 7px 9px 6px; }
+  html[data-fav="c"] .fav .fav-t { font-size: 13px; }
+  html[data-fav="c"] .fav .fc-w { height: 13px; }
+  html[data-fav="c"] .tile { height: 96px; }
+  html[data-fav="d"] .pills.fvg { display: flex; justify-content: space-between; gap: 0; }
+  html[data-fav="d"] .fav { flex: 0 1 auto; gap: 6px; padding: 0 2px 0 0; }
+  html[data-fav="d"] .fav:hover { background: transparent; }
+  html[data-fav="d"] .fd-ring { width: 30px; height: 30px; }
+  html[data-fav="d"] .fd-c::before { left: 8px; top: 6px; }
+  html[data-fav="d"] .fav.on .fd-c::before { left: 7px; top: 7px; }
+  html[data-fav="d"] .tiles.fvg { gap: 10px; }
+  html[data-fav="e"] .fav { height: 40px; }
+  html[data-fav="f"] .ff > .fav { --dot: 40px; }
+  html[data-fav="f"] .tiles.ff > .tile { --dot: 56px; height: 56px; }
+  html[data-fav="f"] .tiles.ff > .tile[data-x] { padding: 0 20px 0 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-fav="b"] .fb-thumb, html[data-fav="d"] .fd-hand,
+  html[data-fav="f"] .ff > button, html[data-fav="f"] .ff > button * { transition: none !important; }
+  html[data-fav="e"] .tile.on .fe-eq i { animation: none; transform: scaleY(.7); }
+}

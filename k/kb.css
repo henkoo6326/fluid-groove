@@ -1,0 +1,7 @@
+/* 건반 누르기 g2: kb.js가 html에 kb-g2를 붙임(움직임 줄이기면 안 붙어 기본 분홍 판이 그대로) */
+.kb-l { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+html.kb-g2 .key::after { display: none; }
+html.kb-g2 .key.down { translate: none; }
+/* 흰 건반 층은 검은 건반 밑, 검은 건반 층은 그 위 */
+html.kb-g2 .oct > .kb-lo { z-index: 1; }
+html.kb-g2 .oct > .kb-hi { z-index: 3; }
