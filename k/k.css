@@ -82,7 +82,7 @@ p { text-wrap: pretty; }
 kbd { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-.lbl { font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--gray); }
+.lbl { font-size: 12px; font-weight: 500; line-height: 1.3; }   /* 12-11 회색 대비 뺌: 둘레 글자와 같은 색 */
 .num { font-variant-numeric: tabular-nums; }
 
 /* --------------------------------------------------------------- header */
@@ -195,7 +195,7 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   box-shadow: 0 0 0 1px rgba(245, 245, 245, .1);
 }
 .ws-name { display: flex; flex-direction: column; line-height: 1.3; }
-.ws-no { font-size: 12px; font-weight: 500; color: var(--gray); font-variant-numeric: tabular-nums; }
+.ws-no { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ws-title { font-size: 17px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
 .ws-tt { display: flex; align-items: center; gap: 10px; }
 .eq { display: flex; align-items: flex-end; gap: 2px; height: 13px; opacity: 0; transition: opacity .3s; }
